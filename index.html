@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Championnat de France Mi-Lourd | Béziers 2026</title>
+
+  <style>
+    :root {
+      --blue: #0b56ff;
+      --red: #ed182b;
+      --dark: #05070d;
+      --dark2: #0b1020;
+      --white: #ffffff;
+      --muted: #aeb6c9;
+      --gold: #e8c36a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(11,86,255,.16), transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(237,24,43,.15), transparent 28%),
+        #05070d;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== NAVIGATION ===== */
+
+    .nav {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5,7,13,.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: .8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .nav-ticket {
+      background: var(--red);
+      padding: 10px 16px;
+      border-radius: 5px;
+      font-size: .78rem;
+      font-weight: 900;
+    }
+
+    /* ===== HERO ===== */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 70px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(5,7,13,.96), rgba(5,7,13,.45), rgba(5,7,13,.96)),
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,.08), transparent 30%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 35%, rgba(11,86,255,.18), transparent 60%),
+        linear-gradient(60deg, transparent 40%, rgba(237,24,43,.15), transparent 65%);
+      animation: lights 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes lights {
+      from { transform: scale(1) rotate(0deg); }
+      to { transform: scale(1.15) rotate(2deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 8rem);
+      line-height: .85;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: -4px;
+      text-shadow: 0 0 35px rgba(255,255,255,.1);
+    }
+
+    .hero h1 .blue {
+      color: var(--blue);
+    }
+
+    .hero h1 .red {
+      color: var(--red);
+    }
+
+    .hero-subtitle {
+      margin: 24px auto;
+      max-width: 700px;
+      color: #d7dbea;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 700;
+    }
+
+    .event-line {
+      margin: 25px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .event-pill {
+      padding: 12px 18px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 7px;
+      font-weight: 800;
+      font-size: .9rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      padding: 16px 25px;
+      border-radius: 5px;
+      display: inline-block;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-size: .82rem;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-red {
+      background: var(--red);
+      box-shadow: 0 10px 35px rgba(237,24,43,.28);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      box-shadow: 0 10px 35px rgba(11,86,255,.25);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.3);
+      background: rgba(255,255,255,.04);
+    }
+
+    /* ===== COUNTDOWN ===== */
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 45px;
+    }
+
+    .time-box {
+      min-width: 90px;
+      padding: 15px 10px;
+      background: rgba(8,14,30,.8);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 8px;
+    }
+
+    .time-box strong {
+      display: block;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .time-box span {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: .65rem;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    /* ===== SECTIONS ===== */
+
+    section {
+      padding: 95px 7%;
+      position: relative;
+    }
+
+    .section-dark {
+      background: linear-gradient(180deg, transparent, rgba(11,16,32,.7), transparent);
+    }
+
+    .section-tag {
+      color: var(--red);
+      font-size: .75rem;
+      letter-spacing: 3px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: .95;
+      font-weight: 1000;
+      text-transform: uppercase;
+      max-width: 900px;
+    }
+
+    .section-title span {
+      color: var(--blue);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 700px;
+      margin-top: 20px;
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    /* ===== MAIN FIGHT ===== */
+
+    .fight-card {
+      max-width: 1200px;
+      margin: 50px auto 0;
+      padding: 55px 25px;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background:
+        linear-gradient(90deg, rgba(11,86,255,.18), transparent 45%, rgba(237,24,43,.18)),
+        #0b1020;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .fight-card::before {
+      content: "VS";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(7rem, 20vw, 18rem);
+      font-weight: 1000;
+      color: rgba(255,255,255,.035);
+      z-index: 0;
+    }
+
+    .fight-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .fight-label {
+      color: var(--gold);
+      font-size: .8rem;
+      letter-spacing: 2px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .fighters {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .fighter-name {
+      font-size: clamp(1.8rem, 5vw, 4rem);
+      text-transform: uppercase;
+      font-weight: 1000;
+      line-height: .9;
+    }
+
+    .fighter-left .fighter-name {
+      color: #fff;
+    }
+
+    .fighter-right .fighter-name {
+      color: #fff;
+    }
+
+    .vs {
+      font-size: 2.5rem;
+      font-weight: 1000;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .fight-type {
+      margin-top: 35px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #d8ddeb;
+    }
+
+    /* ===== PROGRAM ===== */
+
+    .program-coming {
+      margin-top: 45px;
+      padding: 45px;
+      border: 1px dashed rgba(255,255,255,.25);
+      text-align: center;
+      background: rgba(255,255,255,.03);
+      border-radius: 15px;
+    }
+
+    .program-coming h3 {
+      font-size: 1.7rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .program-coming p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .program-example {
+      margin-top: 35px;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .program-head {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      padding: 15px;
+      background: #111827;
+      text-align: center;
+      font-size: .75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .program-row {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      align-items: center;
+      padding: 20px 15px;
+      text-align: center;
+      background: rgba(255,255,255,.03);
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+
+    .program-row .left {
+      color: #9fc0ff;
+      font-weight: 900;
+    }
+
+    .program-row .right {
+      color: #ff9ca5;
+      font-weight: 900;
+    }
+
+    .program-row .middle {
+      font-size: .8rem;
+      font-weight: 1000;
+      color: var(--gold);
+    }
+
+    /* ===== VIP ===== */
+
+    .vip {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(232,195,106,.15), transparent 30%),
+        linear-gradient(135deg, #111019, #05070d);
+    }
+
+    .vip-header {
+      text-align: center;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    .vip-header .section-title {
+      margin: auto;
+    }
+
+    .vip-cards {
+      max-width: 1000px;
+      margin: 50px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .vip-card {
+      padding: 40px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(232,195,106,.11), rgba(255,255,255,.03));
+      border: 1px solid rgba(232,195,106,.35);
+    }
+
+    .vip-card h3 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .vip-price {
+      font-size: 3rem;
+      font-weight: 1000;
+      margin: 20px 0;
+    }
+
+    .vip-card ul {
+      list-style: none;
+      color: #d7d1be;
+      line-height: 2;
+    }
+
+    .vip-card li::before {
+      content: "✓";
+      color: var(--gold);
+      margin-right: 10px;
+      font-weight: 900;
+    }
+
+    /* ===== SPONSORS ===== */
+
+    .sponsor-box {
+      max-width: 1050px;
+      margin: 45px auto 0;
+      padding: 55px;
+      text-align: center;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(11,86,255,.15), rgba(237,24,43,.12)),
+        #0b1020;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .sponsor-box h3 {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .sponsor-box p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 20px auto 30px;
+      line-height: 1.7;
+    }
+
+    /* ===== PARTICIPATION ===== */
+
+    .participation {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .participation button {
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.05);
+      color: white;
+      padding: 18px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .participation button:hover,
+    .participation button.active {
+      background: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+
+    footer {
+      padding: 50px 7%;
+      border-top: 1px solid rgba(255,255,255,.08);
+      text-align: center;
+      background: #03050a;
+    }
+
+    footer h3 {
+      font-size: 1.4rem;
+      text-transform: uppercase;
+    }
+
+    footer p {
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.7;
+    }
+
+    .footer-date {
+      color: var(--red);
+      font-weight: 900;
+      margin-top: 15px;
+      font-size: 1.1rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+      }
+
+      .fighters {
+        grid-template-columns: 1fr;
+      }
+
+      .vs {
+        margin: 5px 0;
+      }
+
+      .vip-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 70px 20px;
+      }
+
+      .nav {
+        padding: 13px 18px;
+      }
+
+      .nav-ticket {
+        font-size: .65rem;
+        padding: 9px 10px;
+      }
+
+      .brand {
+        font-size: .9rem;
+      }
+
+      .program-head,
+      .program-row {
+        grid-template-columns: 1fr 45px 1fr;
+        font-size: .65rem;
+      }
+
+      .program-row {
+        padding: 16px 7px;
+      }
+
+      .vip-card {
+        padding: 30px 25px;
+      }
+
+      .sponsor-box {
+        padding: 40px 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="nav">
+    <a href="#accueil" class="brand">BCMC <span>EVENT</span></a>
+
+    <div class="nav-links">
+      <a href="#championnat">Championnat</a>
+      <a href="#programme">Programme</a>
+      <a href="#vip">VIP</a>
+      <a href="#partenaires">Partenaires</a>
+    </div>
+
+    <a href="#billetterie" class="nav-ticket">Billetterie</a>
+  </nav>
+
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          Boxing Club Marcel Cerdan • Béziers
+        </div>
+
+        <h1>
+          Championnat<br>
+          de France<br>
+          <span class="blue">MI-</span><span class="red">LOURD</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Une soirée exceptionnelle de boxe à Béziers.
+        </p>
+
+        <div class="event-line">
+          <div class="event-pill">📍 BÉZIERS</div>
+          <div class="event-pill">📅 SAMEDI 17 OCTOBRE 2026</div>
+          <div class="event-pill">🕖 À PARTIR DE 19H00</div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#billetterie" class="btn btn-red">🎟 Réserver mes places</a>
+          <a href="#programme" class="btn btn-outline">Voir le programme</a>
+        </div>
+
+        <div class="countdown">
+          <div class="time-box">
+            <strong id="days">000</strong>
+            <span>Jours</span>
+          </div>
+
+          <div class="time-box">
+            <strong id="hours">00</strong>
+            <span>Heures</span>
+          </div>
+
+          <div class="time-box">
+            <strong id="minutes">00</strong>
+            <span>Minutes</span>
+          </div>
+
+          <div class="time-box">
+            <strong id="seconds">00</strong>
+            <span>Secondes</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CHAMPIONNAT -->
+
+    <section id="championnat" class="section-dark">
+
+      <div class="section-tag">L'événement principal</div>
+
+      <h2 class="section-title">
+        LE <span>CHAMPIONNAT</span><br>
+        DE FRANCE
+      </h2>
+
+      <p class="section-intro">
+        Le Boxing Club Marcel Cerdan vous donne rendez-vous à Béziers
+        pour une grande soirée consacrée à la boxe, avec comme événement
+        majeur le Championnat de France Mi-Lourd.
+      </p>
+
+      <div class="fight-card">
+        <div class="fight-content">
+
+          <div class="fight-label">
+            Championnat de France • Mi-Lourd
+          </div>
+
+          <div class="fighters">
+
+            <div class="fighter-left">
+              <div class="fighter-name">SAMIR<br>GHODBANE</div>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="fighter-right">
+              <div class="fighter-name">LENNY<br>PATRACH</div>
+            </div>
+
+          </div>
+
+          <div class="fight-type">
+            🏆 Combat pour le Championnat de France Mi-Lourd
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- BOUTTIER -->
+
+    <section class="section-dark">
+
+      <div class="section-tag">Une autre affiche majeure</div>
+
+      <h2 class="section-title">
+        FINALE DU CHALLENGE<br>
+        JEAN-CLAUDE <span>BOUTTIER</span>
+      </h2>
+
+      <p class="section-intro">
+        Une finale qui viendra compléter une soirée de boxe exceptionnelle.
+      </p>
+
+      <div class="fight-card">
+
+        <div class="fight-content">
+
+          <div class="fight-label">
+            Finale • Challenge Jean-Claude Bouttier
+          </div>
+
+          <div class="fighters">
+
+            <div class="fighter-left">
+              <div class="fighter-name">PEDRO<br>CUCA</div>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="fighter-right">
+              <div class="fighter-name">AXEL<br>YOKA</div>
+            </div>
+
+          </div>
+
+          <div class="fight-type">
+            🏆 Finale du Challenge Jean-Claude Bouttier
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROGRAMME -->
+
+    <section id="programme">
+
+      <div class="section-tag">La soirée</div>
+
+      <h2 class="section-title">
+        PROGRAMME<br>
+        DES <span>COMBATS</span>
+      </h2>
+
+      <p class="section-intro">
+        Le programme complet sera dévoilé progressivement.
+        Revenez régulièrement découvrir les nouveaux combats confirmés.
+      </p>
+
+      <div class="program-coming">
+        <h3>🥊 Programme en cours de préparation</h3>
+        <p>
+          Les combats amateurs et les différentes affiches de la soirée
+          seront ajoutés ici dès leur confirmation officielle.
+        </p>
+      </div>
+
+      <div class="program-example">
+
+        <div class="program-head">
+          <div>Boxeur / Club</div>
+          <div>VS</div>
+          <div>Boxeur / Club</div>
+        </div>
+
+        <div class="program-row">
+          <div class="left">COMBAT À VENIR</div>
+          <div class="middle">VS</div>
+          <div class="right">COMBAT À VENIR</div>
+        </div>
+
+        <div class="program-row">
+          <div class="left">COMBAT À VENIR</div>
+          <div class="middle">VS</div>
+          <div class="right">COMBAT À VENIR</div>
+        </div>
+
+        <div class="program-row">
+          <div class="left">COMBAT À VENIR</div>
+          <div class="middle">VS</div>
+          <div class="right">COMBAT À VENIR</div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- VIP -->
+
+    <section id="vip" class="vip">
+
+      <div class="vip-header">
+
+        <div class="section-tag">Une expérience privilégiée</div>
+
+        <h2 class="section-title">
+          ESPACE <span>VIP</span>
+        </h2>
+
+        <p class="section-intro">
+          Profitez de la soirée dans un espace privilégié avec bar privé
+          et prestations spécialement pensées pour vivre l'événement autrement.
+        </p>
+
+      </div>
+
+      <div class="vip-cards">
+
+        <div class="vip-card">
+
+          <h3>Table VIP</h3>
+
+          <div class="vip-price">800 €</div>
+
+          <ul>
+            <li>De 8 à 10 personnes</li>
+            <li>Repas complet</li>
+            <li>Bar privé VIP</li>
+            <li>Prestation par Les Savouries</li>
+          </ul>
+
+          <br>
+
+          <a href="#billetterie" class="btn btn-outline">
+            Réserver une table
+          </a>
+
+        </div>
+
+
+        <div class="vip-card">
+
+          <h3>Mange-debout VIP</h3>
+
+          <div class="vip-price">250 €</div>
+
+          <ul>
+            <li>4 personnes</li>
+            <li>Apéritif dînatoire</li>
+            <li>1 bouteille de vin offerte</li>
+            <li>Prestation par Les Savouries</li>
+          </ul>
+
+          <br>
+
+          <a href="#billetterie" class="btn btn-outline">
+            Réserver mon espace
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BILLETTERIE -->
+
+    <section id="billetterie" class="section-dark">
+
+      <div class="section-tag">Réservations</div>
+
+      <h2 class="section-title">
+        VIVEZ LA<br>
+        <span>SOIRÉE</span>
+      </h2>
+
+      <p class="section-intro">
+        La billetterie en ligne sera prochainement disponible sur HelloAsso.
+        Réservez votre place et ne manquez pas cet événement exceptionnel.
+      </p>
+
+      <br><br>
+
+      <!-- REMPLACER # PAR LE LIEN HELLOASSO -->
+      <a href="#" class="btn btn-red">
+        🎟 BILLETTERIE BIENTÔT DISPONIBLE
+      </a>
+
+    </section>
+
+
+    <!-- SPONSORS -->
+
+    <section id="partenaires">
+
+      <div class="section-tag">Entreprises & partenaires</div>
+
+      <h2 class="section-title">
+        DEVENEZ<br>
+        <span>PARTENAIRE</span>
+      </h2>
+
+      <div class="sponsor-box">
+
+        <h3>
+          VOUS SOUHAITEZ ÊTRE VISIBLE<br>
+          SUR CET ÉVÉNEMENT ?
+        </h3>
+
+        <p>
+          Associez votre entreprise à une grande soirée de boxe à Béziers.
+          Profitez d'une visibilité auprès du public, sur les supports de
+          communication et autour d'un événement sportif majeur.
+        </p>
+
+        <a href="mailto:CONTACT@A-REMPLACER.FR" class="btn btn-blue">
+          Devenir partenaire
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- PARTICIPATION -->
+
+    <section class="section-dark" style="text-align:center;">
+
+      <div class="section-tag">L'événement approche</div>
+
+      <h2 class="section-title" style="margin:auto;">
+        VOUS SEREZ<br>
+        <span>DES NÔTRES ?</span>
+      </h2>
+
+      <div class="participation">
+
+        <button onclick="participate(this)">
+          🥊 Je participe <span id="participateCount">0</span>
+        </button>
+
+        <button onclick="participate(this)">
+          👀 Ça m'intéresse
+        </button>
+
+      </div>
+
+      <p style="color:#aeb6c9; margin-top:18px;">
+        Faites savoir que vous serez présents !
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <h3>BOXING CLUB MARCEL CERDAN</h3>
+
+    <p>
+      Championnat de France Mi-Lourd<br>
+      Béziers • Samedi 17 octobre 2026
+    </p>
+
+    <div class="footer-date">
+      À PARTIR DE 19H00
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    /* ===== COMPTE À REBOURS ===== */
+
+    const eventDate = new Date("October 17, 2026 19:00:00").getTime();
+
+    function updateCountdown() {
+
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance <= 0) {
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+      );
+      const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) /
+        (1000 * 60)
+      );
+      const seconds = Math.floor(
+        (distance % (1000 * 60)) /
+        1000
+      );
+
+      document.getElementById("days").innerText =
+        String(days).padStart(3, "0");
+
+      document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+
+    /* ===== PARTICIPATION TEMPORAIRE ===== */
+
+    function participate(button) {
+
+      button.classList.toggle("active");
+
+      if (button.innerText.includes("Je participe")) {
+
+        const counter =
+          document.getElementById("participateCount");
+
+        let number = parseInt(counter.innerText);
+
+        if (button.classList.contains("active")) {
+          number++;
+        } else {
+          number = Math.max(0, number - 1);
+        }
+
+        counter.innerText = number;
+      }
+    }
+
+  </script>
+
+</body>
+</html>

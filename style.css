@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Championnat de France Mi-Lourd — BCMC Béziers</title>
+
+<meta name="description" content="Championnat de France Mi-Lourd à Béziers — Samedi 17 octobre 2026.">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+
+  <a class="brand" href="#accueil">
+    <img src="logo.png" alt="Boxing Club Marcel Cerdan">
+  </a>
+
+  <div class="links">
+    <a href="#combats">COMBATS</a>
+    <a href="#programme">PROGRAMME</a>
+    <a href="#vip">VIP</a>
+    <a href="#partenaires">PARTENAIRES</a>
+  </div>
+
+  <a class="btn red" href="#billetterie">
+    BILLETTERIE
+  </a>
+
+</nav>
+
+
+<main id="accueil">
+
+<!-- HERO -->
+<section class="hero">
+
+  <div class="hero-bg"></div>
+  <div class="hero-shade"></div>
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      <span></span>
+      CHAMPIONNAT DE FRANCE
+      <span></span>
+    </div>
+
+    <div class="category">
+      BOXE <b>MI-LOURD</b>
+    </div>
+
+    <h1>BÉZIERS</h1>
+
+    <div class="date">
+      SAMEDI <strong>17 OCTOBRE 2026</strong>
+    </div>
+
+    <p class="place">
+      FOUR À CHAUX · BÉZIERS
+    </p>
+
+    <div class="fighters">
+
+      <div>
+        <small>SAMIR</small>
+        GHODBANE
+      </div>
+
+      <em>VS</em>
+
+      <div>
+        <small>LENNY</small>
+        PATRACH
+      </div>
+
+    </div>
+
+    <div class="hero-actions">
+
+      <a class="btn red" href="#billetterie">
+        JE PARTICIPE
+      </a>
+
+      <a class="btn ghost" href="#programme">
+        VOIR LE PROGRAMME
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- COMBATS -->
+<section id="combats" class="section fights-section">
+
+  <div class="section-title">
+    <span></span>
+    <h2>LES COMBATS DE LA SOIRÉE</h2>
+    <span></span>
+  </div>
+
+  <div class="fight-grid">
+
+    <article class="fight-card main-fight">
+
+      <div class="tag">
+        COMBAT PRINCIPAL · CHAMPIONNAT DE FRANCE MI-LOURD
+      </div>
+
+      <div class="versus">
+
+        <div>
+          <small>SAMIR</small>
+          <strong>GHODBANE</strong>
+        </div>
+
+        <b>VS</b>
+
+        <div>
+          <small>LENNY</small>
+          <strong>PATRACH</strong>
+        </div>
+
+      </div>
+
+      <p>
+        Boxing Club Marcel Cerdan · Béziers
+      </p>
+
+    </article>
+
+
+    <article class="fight-card">
+
+      <div class="tag blue">
+        FINALE DU CHALLENGE JEAN-CLAUDE BOUTTIER
+      </div>
+
+      <div class="versus">
+
+        <div>
+          <small>PEDRO</small>
+          <strong>CUCA</strong>
+        </div>
+
+        <b>VS</b>
+
+        <div>
+          <small>AXEL</small>
+          <strong>YOKA</strong>
+        </div>
+
+      </div>
+
+      <p>
+        Et de nombreux combats amateurs
+      </p>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- PROGRAMME -->
+<section id="programme" class="section dark-panel">
+
+  <div class="section-title">
+    <span></span>
+    <h2>PROGRAMME DE LA SOIRÉE</h2>
+    <span></span>
+  </div>
+
+  <div class="schedule">
+
+    <div>
+      <b>19H00</b>
+      <span>OUVERTURE DES PORTES</span>
+    </div>
+
+    <div>
+      <b>19H30</b>
+      <span>COMBATS AMATEURS</span>
+    </div>
+
+    <div>
+      <b>SOIRÉE</b>
+      <span>GRANDES AFFICHES & COMBATS PRO</span>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- VIP -->
+<section id="vip" class="section vip">
+
+  <div class="vip-copy">
+
+    <div class="kicker">
+      EXPÉRIENCE PREMIUM
+    </div>
+
+    <h2>
+      ESPACE VIP<br>
+      <strong>SUR RÉSERVATION</strong>
+    </h2>
+
+    <p>
+      Vivez la soirée au plus près de l'événement :
+      tables, restauration et espace privilégié.
+    </p>
+
+    <a class="btn red" href="#billetterie">
+      RÉSERVER MON ESPACE
+    </a>
+
+  </div>
+
+  <img src="affiche.png" alt="Affiche du championnat">
+
+</section>
+
+
+<!-- PARTENAIRES -->
+<section id="partenaires" class="section partners">
+
+  <div class="section-title">
+    <span></span>
+    <h2>DEVENEZ PARTENAIRE</h2>
+    <span></span>
+  </div>
+
+  <p>
+    Associez votre image à un événement sportif majeur à Béziers.
+  </p>
+
+  <a class="btn ghost" href="mailto:contact@bcmc-beziers.fr">
+    CONTACTEZ-NOUS
+  </a>
+
+</section>
+
+
+<!-- BILLETTERIE -->
+<section id="billetterie" class="ticket">
+
+  <div>
+
+    <div class="kicker">
+      SAMEDI 17 OCTOBRE 2026
+    </div>
+
+    <h2>
+      PRÊT POUR LE COMBAT ?
+    </h2>
+
+    <p>
+      Four à Chaux · Béziers · À partir de 19h00
+    </p>
+
+  </div>
+
+  <a class="btn red big" href="#">
+    RÉSERVER MES PLACES
+  </a>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+  <img src="logo.png" alt="BCMC">
+
+  <div>
+    BOXING CLUB MARCEL CERDAN · BÉZIERS
+    <br>
+    <small>
+      CHAMPIONNAT DE FRANCE MI-LOURD · 2026
+    </small>
+  </div>
+
+</footer>
+
+</body>
+</html>
